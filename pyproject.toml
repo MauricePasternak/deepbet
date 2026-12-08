@@ -19,7 +19,7 @@ dependencies = [
 gui = ["customtkinter"]
 
 [project.scripts]
-deepbet-cli = "deepbet.cli:app"
+deepbet = "deepbet.cli:app"
 deepbet-gui = "deepbet.ui.gui:run_gui"
 
 [tool.setuptools.packages.find]

@@ -13,10 +13,10 @@ After installation, there are three ways to use deepbet
 
 ![deepbet-gui](https://github.com/user-attachments/assets/3a90c38d-f387-4c7d-a7e5-0e42efdfc9e9)
 
-2. ```deepbet-cli``` runs the **Command Line Interface (CLI)**
+2. ```deepbet``` runs the single-volume **Typer Command Line Interface (CLI)**
 
 ```bash
-deepbet-cli -i /path/to/inputs -o /path/to/output/brains
+deepbet -i /path/to/T1w.nii.gz -o /path/to/new-brain.nii.gz
 ```
 
 3. Run deepbet directly in Python
