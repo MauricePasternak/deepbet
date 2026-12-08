@@ -1,35 +1,29 @@
-[tool.poetry]
-name = 'deepbet'
-version = '1.0.2'
-description = 'Fast brain extraction using neural networks'
-authors = ['codingfisch <l_fisc17@wwu.de>']
-license = 'MIT'
-readme = 'README.md'
-repository = 'https://github.com/wwu-mmll/deepbet'
-classifiers = [
-    'Programming Language :: Python :: 3',
-    'Operating System :: OS Independent',
-    'Intended Audience :: Science/Research'
-]
-include = ['data/models/*', 'data/icon.png']
-
-
-[tool.poetry.dependencies]
-python = '^3.8'
-connected-components-3d = '*'
-fill_voids = '*'
-nibabel = '*'
-pandas = '*'
-torch = '>=1.11.0'
-tqdm = '*'
-customtkinter = '*'
-
-
-[tool.poetry.scripts]
-deepbet-cli = 'deepbet.ui.cli:run_cli'
-deepbet-gui = 'deepbet.ui.gui:run_gui'
-
-
+# Modified packaging: headless API and Typer CLI; GUI remains optional.
 [build-system]
-requires = ['poetry-core']
-build-backend = 'poetry.core.masonry.api'
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepbet"
+version = "1.0.2"
+description = "Fast brain extraction using neural networks"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+readme = "README.md"
+dependencies = [
+    "connected-components-3d", "fill-voids", "nibabel", "pandas",
+    "torch>=1.11", "tqdm", "typer>=0.27,<1",
+]
+
+[project.optional-dependencies]
+gui = ["customtkinter"]
+
+[project.scripts]
+deepbet-cli = "deepbet.cli:app"
+deepbet-gui = "deepbet.ui.gui:run_gui"
+
+[tool.setuptools.packages.find]
+include = ["deepbet*", "data"]
+
+[tool.setuptools.package-data]
+data = ["models/*.pt", "icon.png"]
